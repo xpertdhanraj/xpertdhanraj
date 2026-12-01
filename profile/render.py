@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generates animated SVG profile cards for KelashHeerani.
+Generates animated SVG profile cards for Dhanraj Kumar.
 Supports STATIC=1 env var for final-frame rendering and prefers-reduced-motion.
 """
 
@@ -23,7 +23,20 @@ from PIL import Image
 # ---------------------------------------------------------------------------
 # Configuration & Constants
 # ---------------------------------------------------------------------------
-USERNAME = "KelashHeerani"
+USERNAME = "xpertdhanraj"
+DISPLAY_NAME = "Dhanraj Kumar"
+ROLE = "Full Stack Developer"
+LOCATION = "Sukkur, Pakistan"
+EDUCATION = "Sukkur IBA University · BS Computer Science (2023–2027)"
+CURRENT_STATUS = "7th Semester · Learning Deep Learning"
+EMAIL = "dhanrajarshi1@gmail.com"
+PROFILE_LINKS = {
+    "github": "https://github.com/xpertdhanraj",
+    "linkedin": "https://www.linkedin.com/in/dhanraj-kumar-952ab02b7/",
+    "leetcode": "https://leetcode.com/u/xpert_dhanraj/",
+    "hackerrank": "https://www.hackerrank.com/profile/dhanrajarshi1",
+    "email": "mailto:dhanrajarshi1@gmail.com",
+}
 STATIC = os.environ.get("STATIC", "0") == "1"
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
@@ -149,61 +162,48 @@ def darken_hex(hex_color: str, factor: float = 0.65) -> str:
 def fetch_github_data() -> dict:
     fallback = {
         "is_sample": True,
-        "name": "Kelash Heerani",
+        "name": "Dhanraj Kumar",
         "login": USERNAME,
-        "followers": 42,
-        "stars": 68,
-        "repos_count": 28,
-        "contributed_to": 9,
-        "commits": 642,
-        "prs": 38,
-        "issues": 21,
-        "years": 3,
-        "total_contributions": 984,
-        "languages": [
-            {"name": "Python", "color": "#3776AB", "pct": 44.2},
-            {"name": "TypeScript", "color": "#3178C6", "pct": 23.8},
-            {"name": "JavaScript", "color": "#F7DF1E", "pct": 16.5},
-            {"name": "C++", "color": "#00599C", "pct": 9.1},
-            {"name": "HTML/CSS", "color": "#E34F26", "pct": 6.4},
-        ],
+        "followers": 0,
+        "stars": 0,
+        "repos_count": 0,
+        "contributed_to": 0,
+        "commits": 0,
+        "prs": 0,
+        "issues": 0,
+        "years": 0,
+        "total_contributions": 0,
+        "languages": [],
         "weeks": [],
-        "achievements": [
-            {"name": "Pull Shark", "tier": "x2", "desc": "Merged pull requests"},
-            {"name": "YOLO", "tier": "", "desc": "Merged without review"},
-            {"name": "Quickdraw", "tier": "", "desc": "Closed issue/PR fast"},
-            {"name": "Pair Extraordinaire", "tier": "", "desc": "Co-authored commits"},
-            {"name": "Starstruck", "tier": "", "desc": "Created popular repo"},
-            {"name": "Arctic Code Vault", "tier": "", "desc": "Open source contributor"},
-        ],
+        "achievements": [],
         "top_repos": [
             {
-                "name": "DeepVision-DL",
-                "desc": "End-to-end neural network architectures and computer vision pipelines built from scratch.",
+                "name": "Derm-ra",
+                "desc": "AI-assisted, risk-aware skin lesion triage research prototype.",
                 "lang": "Python",
                 "lang_color": "#3776AB",
                 "tech": ["python", "pytorch", "opencv"],
                 "url": f"https://github.com/{USERNAME}",
             },
             {
-                "name": "NexusStack-FullStack",
-                "desc": "Scalable full-stack SaaS boilerplate with real-time WebSockets, auth, and automated CI.",
+                "name": "Full Stack Development",
+                "desc": "Building web applications and learning modern full-stack technologies.",
                 "lang": "TypeScript",
                 "lang_color": "#3178C6",
                 "tech": ["typescript", "nextdotjs", "postgresql"],
                 "url": f"https://github.com/{USERNAME}",
             },
             {
-                "name": "FlowForge-Automation",
-                "desc": "Event-driven workflow orchestration engine connecting webhooks, REST APIs, and LLMs.",
+                "name": "Deep Learning",
+                "desc": "Currently learning neural networks and practical machine learning concepts.",
                 "lang": "JavaScript",
                 "lang_color": "#F7DF1E",
                 "tech": ["nodedotjs", "n8n", "docker"],
                 "url": f"https://github.com/{USERNAME}",
             },
             {
-                "name": "AlgoPulse-DSA",
-                "desc": "High-performance data structures and competitive programming solutions in C++ and Python.",
+                "name": "Programming",
+                "desc": "Working with Python, C++, Java, HTML, CSS, and data structures.",
                 "lang": "C++",
                 "lang_color": "#00599C",
                 "tech": ["cplusplus", "python", "git"],
@@ -212,25 +212,9 @@ def fetch_github_data() -> dict:
         ],
     }
 
-    # Build synthetic 53x7 calendar for fallback
-    rng = random.Random(42)
-    today = datetime.date.today()
-    start_day = today - datetime.timedelta(days=370)
-    start_day -= datetime.timedelta(days=(start_day.weekday() + 1) % 7)
-    weeks = []
-    cur = start_day
-    for w in range(53):
-        days = []
-        for d in range(7):
-            if cur > today:
-                cnt = 0
-            else:
-                base = rng.choices([0, 1, 2, 4, 7, 11], weights=[25, 22, 20, 16, 11, 6])[0]
-                cnt = base
-            days.append({"date": cur.isoformat(), "count": cnt})
-            cur += datetime.timedelta(days=1)
-        weeks.append(days)
-    fallback["weeks"] = weeks
+    # No fabricated contribution history: use an empty calendar until live
+    # GitHub GraphQL data is available through GITHUB_TOKEN.
+    fallback["weeks"] = []
 
     if not GITHUB_TOKEN:
         return fallback
@@ -357,7 +341,7 @@ def fetch_github_data() -> dict:
 
         return {
             "is_sample": False,
-            "name": user.get("name") or "Kelash Heerani",
+            "name": user.get("name") or "Dhanraj Kumar",
             "login": user["login"],
             "followers": user["followers"]["totalCount"],
             "stars": total_stars,
@@ -545,13 +529,13 @@ def render_card_01(data: dict, avatar_img: Image.Image, avatar_uri: str):
     name_txt = data["name"]
     roles = [
         "FULL STACK DEVELOPER",
-        "DEEP LEARNING ENGINEER",
-        "7TH SEM CS @ SUKKUR IBA",
-        "OPEN SOURCE BUILDER",
+        "COMPUTER SCIENCE STUDENT",
+        "LEARNING DEEP LEARNING",
+        "AI RESEARCH ENTHUSIAST",
     ]
     loc_txt = "Sukkur, Pakistan"
     edu_txt = "Sukkur IBA University · BS CS (2023–2027)"
-    learn_txt = "Currently in 7th Sem · Learning Deep Learning & Neural Systems"
+    learn_txt = "Currently in 7th semester · Learning Deep Learning"
 
     stats = [
         ("FOLLOWERS", str(data["followers"]), TANGERINE),
@@ -591,7 +575,7 @@ def render_card_01(data: dict, avatar_img: Image.Image, avatar_uri: str):
     if data["is_sample"]:
         sample_tag = (
             f'<rect x="{W - 148}" y="20" width="124" height="24" rx="12" fill="#1E2025" stroke="{BORDER_CARD}"/>'
-            f'<text x="{W - 86}" y="36" text-anchor="middle" font-family="Fragment Mono" font-size="11" fill="{TEXT_MUTED}">SAMPLE DATA</text>'
+            f'<text x="{W - 86}" y="36" text-anchor="middle" font-family="Fragment Mono" font-size="11" fill="{TEXT_MUTED}">LIVE DATA PENDING</text>'
         )
 
     defs = f"""
@@ -695,7 +679,7 @@ def render_card_01(data: dict, avatar_img: Image.Image, avatar_uri: str):
     chars = {
         "bricolage-700": "".join(s[1] for s in stats),
         "bricolage-800": name_txt,
-        "fragment-400": prompt_txt + "".join(roles) + loc_txt + edu_txt + learn_txt + "7th Sem CS SAMPLE DATA" + "".join(s[0] for s in stats),
+        "fragment-400": prompt_txt + "".join(roles) + loc_txt + edu_txt + learn_txt + "7th Sem CS LIVE DATA PENDING" + "".join(s[0] for s in stats),
     }
     (CARDS_DIR / "01-header.svg").write_text(wrap_svg(W, H, css, defs, body, chars), encoding="utf-8")
 
@@ -706,19 +690,19 @@ def render_card_01(data: dict, avatar_img: Image.Image, avatar_uri: str):
 def render_card_02(avatar_uri: str):
     W, H = 1280, 560
     messages = [
-        ("left", "Hey Kelash! What's your core engineering focus right now?"),
-        ("right", "Building scalable Full-Stack systems while diving deep into Deep Learning & neural architectures."),
+        ("left", "Hey Dhanraj! What's your current engineering focus?"),
+        ("right", "I am a Full Stack Developer and currently learning Deep Learning."),
         ("left", "Where are you currently studying?"),
-        ("right", "7th Semester BS Computer Science at Sukkur IBA University (2023–2027), based in Sukkur, Pakistan."),
+        ("right", "I am studying BS Computer Science at Sukkur IBA University (2023–2027), in Sukkur, Pakistan."),
         ("left", "What stack do you reach for when shipping products?"),
-        ("right", "Python, PyTorch & FastAPI on the AI/backend side; TypeScript, React & Next.js on the frontend."),
+        ("right", "I work with Python, C++, Java, HTML, CSS, and am expanding my full-stack and deep-learning skills."),
         ("left", "What drives you outside classes?"),
-        ("right", "Solving algorithmic challenges, automating workflows, and turning research models into clean UI."),
+        ("right", "I enjoy learning software development, exploring AI, and building academic projects such as Derm-ra."),
     ]
 
     bubble_elements = []
     y_cursor = 88
-    all_text = "Kelash Heerani online · usually replies in a commit"
+    all_text = "Dhanraj Kumar · Full Stack Developer"
 
     for idx, (side, msg) in enumerate(messages):
         all_text += msg
@@ -781,14 +765,14 @@ def render_card_02(avatar_uri: str):
       <image href="{avatar_uri}" x="28" y="18" width="36" height="36"/>
     </g>
     <circle cx="59" cy="49" r="5" fill="{SAGE}" stroke="#14161A" stroke-width="2"/>
-    <text x="76" y="33" font-family="Bricolage Grotesque" font-weight="700" font-size="16" fill="{TEXT_MAIN}">Kelash Heerani</text>
+    <text x="76" y="33" font-family="Bricolage Grotesque" font-weight="700" font-size="16" fill="{TEXT_MAIN}">Dhanraj Kumar</text>
     <text x="76" y="52" font-family="Fragment Mono" font-size="12" fill="{SAGE}">online · usually replies in a commit</text>
     {"".join(bubble_elements)}
     """
 
     chars = {
         "bricolage-500": all_text,
-        "bricolage-700": "Kelash Heerani",
+        "bricolage-700": "Dhanraj Kumar",
         "fragment-400": "online · usually replies in a commit",
     }
     (CARDS_DIR / "02-about.svg").write_text(
@@ -1612,10 +1596,10 @@ def render_card_09(data: dict):
 def render_card_10():
     W, H = 1280, 240
     platforms = [
-        ("LeetCode", "leetcode", TANGERINE, "250+ Solved", "DSA & Dynamic Programming", 0.72),
-        ("CodeChef", "codechef", BLUSH, "3★ Rated", "Contests & Speed Coding", 0.64),
-        ("GeeksforGeeks", "geeksforgeeks", SAGE, "300+ Problems", "Core CS & Algorithms", 0.78),
-        ("HackerRank", "hackerrank", BUTTER, "5★ Problem Solving", "SF_SP_Team_43 · Python & SQL", 0.85),
+        ("LeetCode", "leetcode", TANGERINE, "Profile linked", "DSA practice", 0.0),
+        ("HackerRank", "hackerrank", BUTTER, "Profile linked", "Python & SQL practice", 0.0),
+        ("CodeChef", "codechef", BLUSH, "Add profile", "Profile URL not provided", 0.0),
+        ("GeeksforGeeks", "geeksforgeeks", SAGE, "Add profile", "Profile URL not provided", 0.0),
     ]
 
     defs = """
