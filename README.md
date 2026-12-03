@@ -1,33 +1,50 @@
-# Hi, I'm Dhanraj Kumar
+<div align="center">
+  <img src="./profile/cards/01-header.svg" width="100%" alt="Dhanraj Kumar Header" />
+  <br />
+  <a href="https://komarev.com/ghpvc/?username=xpertdhanraj">
+    <img src="https://komarev.com/ghpvc/?username=xpertdhanraj&color=FF8A3D&style=flat-square&label=PROFILE+VIEWS" alt="Profile Views" />
+  </a>
+  <br /><br />
 
-Computer Science student building full-stack apps and machine learning projects.
+  <img src="./profile/cards/02-about.svg" width="100%" alt="About Dhanraj" />
+  <br /><br />
 
-## About
+  <img src="./profile/cards/03-tech-stack.svg" width="100%" alt="Tech Stack 3D Rings" />
+  <br /><br />
 
-I'm a Computer Science student who enjoys building things end to end, from designing APIs and databases to training and shipping machine-learning models. I like turning ideas into practical software and learning by building. I'm currently looking for internships where I can learn from a team and contribute to meaningful projects.
+  <img src="./profile/cards/04a-stats.svg" width="49%" alt="GitHub Stats" />
+  <img src="./profile/cards/04b-languages.svg" width="49%" alt="Most Used Languages" />
+  <br /><br />
 
-My [portfolio](https://xpertdhanraj.github.io) includes a neural network I wrote from scratch that you can train live in your browser.
+  <img src="./profile/cards/05-streak.svg" width="100%" alt="Contribution Streak" />
+  <br /><br />
 
-## Projects
+  <img src="./profile/cards/06-tetris.svg" width="100%" alt="Contribution Tetris" />
+  <br /><br />
 
-| Area | Projects |
-| --- | --- |
-| Full Stack | [taskflow-kanban](https://github.com/xpertdhanraj/taskflow-kanban) — Full-stack Kanban board: Node.js + Express REST API with drag-and-drop frontend.<br>[linksnip-url-shortener](https://github.com/xpertdhanraj/linksnip-url-shortener) — URL shortener with click analytics: Flask + SQLite. |
-| Machine Learning | [digit-recognizer](https://github.com/xpertdhanraj/digit-recognizer) — Draw a digit and an ML model predicts it: scikit-learn + Flask.<br>[breast-cancer-predictor](https://github.com/xpertdhanraj/breast-cancer-predictor) — End-to-end ML classification: model comparison, tuning and a Flask app. |
-| Data Science | [sales-insights-analysis](https://github.com/xpertdhanraj/sales-insights-analysis) — E-commerce sales analysis: data cleaning, KPIs and an HTML report (pandas).<br>[customer-segmentation](https://github.com/xpertdhanraj/customer-segmentation) — Customer segmentation with RFM analysis and K-Means clustering. |
+  <img src="./profile/cards/07-activity.svg" width="100%" alt="60-Day Contribution Activity" />
+  <br /><br />
 
-## Tech I use
+  <img src="./profile/cards/08-trophies.svg" width="100%" alt="Trophy Cabinet" />
+  <br /><br />
 
-Languages: Python, JavaScript, SQL
+  <img src="./profile/cards/09-achievements.svg" width="100%" alt="GitHub Achievements" />
+  <br /><br />
 
-Web: Node.js, Express, Flask, HTML/CSS
+  <img src="./profile/cards/10-competitive.svg" width="100%" alt="Competitive Programming" />
+  <br /><br />
 
-ML/Data: scikit-learn, pandas, NumPy, Matplotlib
+  <img src="./profile/cards/11-projects.svg" width="100%" alt="Featured Projects" />
+  <br /><br />
 
-Tools: Git, GitHub, VS Code
+  <a href="https://github.com/xpertdhanraj"><img src="./profile/cards/12-btn-github.svg" width="13.4%" alt="GitHub" /></a>
+  <a href="https://www.linkedin.com/in/dhanraj-kumar-952ab02b7/"><img src="./profile/cards/12-btn-linkedin.svg" width="13.4%" alt="LinkedIn" /></a>
+  <a href="mailto:dhanrajarshi1@gmail.com"><img src="./profile/cards/12-btn-email.svg" width="13.4%" alt="Email" /></a>
+  <a href="https://leetcode.com/u/xpert_dhanraj/"><img src="./profile/cards/12-btn-leetcode.svg" width="13.4%" alt="LeetCode" /></a>
+  <a href="https://www.codechef.com/"><img src="./profile/cards/12-btn-codechef.svg" width="13.4%" alt="CodeChef" /></a>
+  <a href="https://www.geeksforgeeks.org/"><img src="./profile/cards/12-btn-gfg.svg" width="13.4%" alt="GeeksforGeeks" /></a>
+  <a href="https://www.hackerrank.com/profile/dhanrajarshi1"><img src="./profile/cards/12-btn-hackerrank.svg" width="13.4%" alt="HackerRank" /></a>
+  <br /><br />
 
-## Contact
-
-- Email: [dhanrajarshi1@gmail.com](mailto:dhanrajarshi1@gmail.com)
-- LinkedIn: [dhanraj-kumar](https://www.linkedin.com/in/dhanraj-kumar-952ab02b7/)
-- Portfolio: [xpertdhanraj.github.io](https://xpertdhanraj.github.io)
+  <img src="./profile/cards/13-footer.svg" width="100%" alt="Footer" />
+</div>
