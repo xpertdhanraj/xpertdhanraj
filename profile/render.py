@@ -61,6 +61,10 @@ BUTTER = "#FFD45C"
 SAGE = "#8FD694"
 BLUSH = "#FF9EB1"
 HEAT_SCALE = ["#1C1E22", "#2E4429", "#4C7A38", "#8FD694", "#FFD45C", "#FF8A3D"]
+ICONS["portfolio"] = {
+    "color": TANGERINE,
+    "path": "M19 19H5V5h7V3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zm-5-16v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z",
+}
 
 # Fontsource CDN WOFF files
 FONT_URLS = {
@@ -1709,8 +1713,131 @@ def render_card_11(data: dict):
     (CARDS_DIR / "11-projects.svg").write_text(wrap_svg(W, H, "", "", "".join(cards_svg), chars), encoding="utf-8")
 
 
+def render_card_11b():
+    W, H = 1280, 518
+    card_w, card_h, gap_x, gap_y = 398, 228, 18, 18
+    projects = [
+        {
+            "category": "FULL STACK",
+            "column": 0,
+            "row": 0,
+            "name": "taskflow-kanban",
+            "description": "Kanban board with Node.js + Express REST API and drag-and-drop frontend",
+            "tech": "Node.js · Express",
+            "url": f"https://github.com/{USERNAME}/taskflow-kanban",
+            "color": TANGERINE,
+        },
+        {
+            "category": "FULL STACK",
+            "column": 0,
+            "row": 1,
+            "name": "linksnip-url-shortener",
+            "description": "URL shortener with click analytics, Flask + SQLite",
+            "tech": "Flask · SQLite",
+            "url": f"https://github.com/{USERNAME}/linksnip-url-shortener",
+            "color": BLUSH,
+        },
+        {
+            "category": "MACHINE LEARNING",
+            "column": 1,
+            "row": 0,
+            "name": "digit-recognizer",
+            "description": "Draw a digit and an ML model predicts it, scikit-learn + Flask",
+            "tech": "scikit-learn · Flask",
+            "url": f"https://github.com/{USERNAME}/digit-recognizer",
+            "color": SAGE,
+        },
+        {
+            "category": "MACHINE LEARNING",
+            "column": 1,
+            "row": 1,
+            "name": "breast-cancer-predictor",
+            "description": "ML classification with model comparison, tuning and a Flask app",
+            "tech": "Python · Flask",
+            "url": f"https://github.com/{USERNAME}/breast-cancer-predictor",
+            "color": BUTTER,
+        },
+        {
+            "category": "DATA SCIENCE",
+            "column": 2,
+            "row": 0,
+            "name": "sales-insights-analysis",
+            "description": "Sales data cleaning, KPIs and an HTML report with pandas",
+            "tech": "pandas · Matplotlib",
+            "url": f"https://github.com/{USERNAME}/sales-insights-analysis",
+            "color": TANGERINE,
+        },
+        {
+            "category": "DATA SCIENCE",
+            "column": 2,
+            "row": 1,
+            "name": "customer-segmentation",
+            "description": "RFM analysis and K-Means customer segments",
+            "tech": "scikit-learn · K-Means",
+            "url": f"https://github.com/{USERNAME}/customer-segmentation",
+            "color": BLUSH,
+        },
+    ]
+
+    def wrap_description(text: str, max_width: float) -> list[str]:
+        lines, line = [], ""
+        for word in text.split():
+            candidate = f"{line} {word}".strip()
+            if line and measure_text(candidate, "bricolage-500", 14) > max_width:
+                lines.append(line)
+                line = word
+            else:
+                line = candidate
+        if line:
+            lines.append(line)
+        return lines
+
+    cards_svg = []
+    names = "".join(project["name"] for project in projects)
+    descriptions = "".join(project["description"] for project in projects)
+    categories = "".join(project["category"] for project in projects) + "Public"
+    tech_labels = "".join(project["tech"] for project in projects)
+
+    for project in projects:
+        x = 24 + project["column"] * (card_w + gap_x)
+        y = 22 + project["row"] * (card_h + gap_y)
+        color = project["color"]
+        category_w = measure_text(project["category"], "fragment-400", 11) + 18
+        tech_w = measure_text(project["tech"], "fragment-400", 12) + 40
+        description_lines = wrap_description(project["description"], card_w - 40)
+        description_svg = "".join(
+            f'<text x="20" y="{113 + i * 19}" font-family="Bricolage Grotesque" '
+            f'font-weight="500" font-size="14" fill="#181A1F">{esc(line)}</text>'
+            for i, line in enumerate(description_lines)
+        )
+        cards_svg.append(
+            f'<a href="{esc(project["url"])}" target="_blank" rel="noopener">'
+            f'<g transform="translate({x},{y})">'
+            f'<rect width="{card_w}" height="{card_h}" rx="16" fill="{color}"/>'
+            f'<rect x="20" y="18" width="{category_w:.1f}" height="22" rx="11" fill="#0F1012" opacity="0.14"/>'
+            f'<text x="29" y="33" font-family="Fragment Mono" font-size="10" fill="#0F1012">{esc(project["category"])}</text>'
+            f'<rect x="{card_w - 74}" y="18" width="54" height="22" rx="11" fill="#0F1012" opacity="0.16"/>'
+            f'<text x="{card_w - 47}" y="33" text-anchor="middle" font-family="Fragment Mono" font-size="11" fill="#0F1012">Public</text>'
+            f'<text x="20" y="78" font-family="Bricolage Grotesque" font-weight="800" font-size="19" fill="#0F1012">{esc(project["name"])}</text>'
+            f'{description_svg}'
+            f'<rect x="20" y="181" width="{tech_w:.1f}" height="26" rx="13" fill="#0F1012"/>'
+            f'<circle cx="34" cy="194" r="4.5" fill="{color}"/>'
+            f'<text x="46" y="198" font-family="Fragment Mono" font-size="12" fill="{TEXT_MAIN}">{esc(project["tech"])}</text>'
+            f"</g></a>"
+        )
+
+    chars = {
+        "bricolage-500": descriptions,
+        "bricolage-800": names,
+        "fragment-400": categories + tech_labels,
+    }
+    (CARDS_DIR / "11b-more-projects.svg").write_text(
+        wrap_svg(W, H, "", "", "".join(cards_svg), chars), encoding="utf-8"
+    )
+
+
 # ---------------------------------------------------------------------------
-# Card 12 & 13: Seven Link Buttons + Monospace Footer
+# Card 12 & 13: Eight Link Buttons + Monospace Footer
 # ---------------------------------------------------------------------------
 def render_card_12_and_13():
     buttons = [
@@ -1721,6 +1848,7 @@ def render_card_12_and_13():
         ("12-btn-codechef.svg", "CodeChef", "codechef", SAGE),
         ("12-btn-gfg.svg", "GFG", "geeksforgeeks", SAGE),
         ("12-btn-hackerrank.svg", "HackerRank", "hackerrank", BUTTER),
+        ("12-btn-portfolio.svg", "Portfolio", "portfolio", TANGERINE),
     ]
 
     for fname, label, ikey, accent in buttons:
@@ -1787,8 +1915,9 @@ def main():
     render_card_09(data)
     render_card_10()
     render_card_11(data)
+    render_card_11b()
     render_card_12_and_13()
-    print(f"Generated 19 SVG cards in {CARDS_DIR} (STATIC={STATIC}, sample={data['is_sample']})")
+    print(f"Generated 22 SVG cards in {CARDS_DIR} (STATIC={STATIC}, sample={data['is_sample']})")
 
 
 if __name__ == "__main__":
